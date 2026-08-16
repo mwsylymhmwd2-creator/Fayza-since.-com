@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة مس فايزة عبد المعبود - العلوم المتكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0f1d;
+            --card-bg: #111827;
+            --primary-gold: #f59e0b;
+            --primary-blue: #2563eb;
+            --accent-green: #10b981;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box i {
+            font-size: 2rem;
+            color: var(--primary-gold);
+        }
+
+        .logo-box h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .logo-box p {
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-nav {
+            padding: 9px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-gold);
+            color: var(--bg-dark);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #fff;
+        }
+
+        .btn-register:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 80px 5% 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.15), transparent 50%);
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--primary-gold);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn-main {
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #000;
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.2);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5% 80px;
+        }
+
+        .grade-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .grade-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-icon-box {
+            width: 80px;
+            height: 80px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+        }
+
+        .grade-card:nth-child(2) .card-icon-box {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+        }
+
+        .grade-card:nth-child(3) .card-icon-box {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--primary-gold);
+        }
+
+        .grade-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .grade-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-card {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #1f2937;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: background 0.3s;
+        }
+
+        .grade-card:hover .btn-card {
+            background: var(--primary-gold);
+            color: #000;
+        }
+
+        .stats-container {
+            background: #0d1322;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-gold);
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <i class="fa-solid fa-atom"></i>
+            <div>
+                <h1>منصة مس فايزة عبد المعبود</h1>
+                <p>العلوم المتكاملة</p>
+            </div>
+        </div>
+        <div class="nav-buttons">
+            <a href="student.html" class="btn-nav btn-login"><i class="fa-solid fa-right-to-bracket"></i> دخول</a>
+            <a href="student.html" class="btn-nav btn-register"><i class="fa-solid fa-user-plus"></i> انضم إلينا</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <span class="hero-badge"><i class="fa-solid fa-star"></i> أقوى منصة تعليمية للمرحلة الثانوية</span>
+            <h2>مس فايزة عبد المعبود</h2>
+            <h3>خبير مادة العلوم المتكاملة</h3>
+            <p>منصة احترافية متكاملة لتبسيط العلوم، المتابعة المباشرة، الاختبارات الدورية، وتنمية مهارات التفكير العليا لضمان التفوق النهائي.</p>
+            <div>
+                <a href="student.html" class="btn-main"><i class="fa-solid fa-rocket"></i> سجل الآن وابدأ التعلم</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>اختر مرحلتك الدراسية</h2>
+            <p>محتوى مخصص ومصمم وفقاً لأحدث المناهج الدراسية</p>
+        </div>
+
+        <div class="grades-grid">
+            <div class="grade-card">
+                <div class="card-icon-box"><i class="fa-solid fa-flask"></i></div>
+                <h3>الصف الأول الثانوي</h3>
+                <p>شرح تفصيلي + تدريبات واختبارات تفاعلية</p>
+                <a href="student.html" class="btn-card">انضم للكورس <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+
+            <div class="grade-card">
+                <div class="card-icon-box"><i class="fa-solid fa-microscope"></i></div>
+                <h3>الصف الثاني الثانوي</h3>
+                <p>متابعة دورية وإعداد شامل للامتحانات</p>
+                <a href="student.html" class="btn-card">انضم للكورس <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+
+            <div class="grade-card">
+                <div class="card-icon-box"><i class="fa-solid fa-dna"></i></div>
+                <h3>الصف الثالث الثانوي</h3>
+                <p>بنك أسئلة شامل ومراجعات ليلة الامتحان</p>
+                <a href="student.html" class="btn-card">انضم للكورس <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-container">
+        <div class="stat-item">
+            <h3>+10,000</h3>
+            <p>طالب وطالبة</p>
+        </div>
+        <div class="stat-item">
+            <h3>+500</h3>
+            <p>محاضرة وافية</p>
+        </div>
+        <div class="stat-item">
+            <h3>+1,200</h3>
+            <p>اختبار إلكتروني</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>نسبة التغطية والتفوق</p>
+        </div>
+    </div>
+
+</body>
+</html>
